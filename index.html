@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajay Shirke & Associates | Architecture Pune</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --secondary-text: #666666;
+            --border-color: #e5e5e5;
+            --section-spacing: 120px;
+            --container-padding: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 40px var(--container-padding);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-en {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .logo-mr {
+            font-size: 11px;
+            color: var(--secondary-text);
+            letter-spacing: 0.1em;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover { opacity: 0.5; }
+
+        /* --- HERO SECTION --- */
+        .hero { padding-top: 60px; }
+
+        .hero-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            align-items: flex-start;
+            margin-bottom: 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.05;
+            font-weight: 300;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-intro {
+            font-size: 14px;
+            color: var(--secondary-text);
+            line-height: 1.6;
+            max-width: 320px;
+            justify-self: end;
+        }
+
+        .hero-image-box {
+            width: 100%;
+            aspect-ratio: 16 / 8.5;
+            overflow: hidden;
+            background: #f7f7f7;
+        }
+
+        /* --- INTRO SECTION --- */
+        .intro-centered {
+            padding: var(--section-spacing) 0;
+            text-align: center;
+        }
+
+        .intro-centered p {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 24px;
+            font-weight: 300;
+            line-height: 1.5;
+            color: #222;
+        }
+
+        /* --- PROJECTS GRID --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .project-item {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .project-item.offset { margin-top: 100px; }
+
+        .img-wrapper {
+            background: #f0f0f0;
+            overflow: hidden;
+        }
+
+        .project-item:hover img { transform: scale(1.05); }
+
+        .project-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--secondary-text);
+        }
+
+        .full-width-project { margin-bottom: 80px; }
+        .full-width-project .img-wrapper { aspect-ratio: 21 / 10; }
+
+        /* --- PROCESS SECTION --- */
+        .process {
+            padding: var(--section-spacing) 0;
+            border-top: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 100px;
+        }
+
+        .process-list { display: flex; flex-direction: column; }
+
+        .process-step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .step-title {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+        }
+
+        .step-number { font-size: 10px; color: #999; }
+
+        .process-desc h2 {
+            font-size: 32px;
+            font-weight: 300;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+
+        .process-desc p { color: var(--secondary-text); font-size: 14px; line-height: 1.7; }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews { padding: 100px 0; background-color: #fafafa; border-top: 1px solid var(--border-color); }
+        .rating-summary { margin-bottom: 60px; }
+        .rating-val { font-size: 24px; font-weight: 300; display: flex; align-items: center; gap: 10px; }
+        .stars { color: #111; display: flex; gap: 4px; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+
+        .review-card { border-top: 1px solid #111; padding-top: 25px; }
+        .review-card p { font-style: italic; font-size: 16px; font-weight: 300; color: #333; }
+
+        /* --- CTA SECTION --- */
+        .cta {
+            height: 75vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .cta h2 { font-size: clamp(32px, 5vw, 64px); font-weight: 300; margin-bottom: 40px; line-height: 1.1; }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 20px 50px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+        .cta-btn:hover { background: #eee; transform: translateY(-2px); }
+
+        /* --- FOOTER --- */
+        footer { background: #000; color: #888; padding: 100px 0 60px 0; font-size: 12px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+        .footer-brand h3 { color: white; text-transform: uppercase; font-size: 14px; margin-bottom: 15px; }
+        .footer-brand p { max-width: 280px; line-height: 1.8; }
+        .footer-col h4 { color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 25px; font-size: 11px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col a { color: #888; text-decoration: none; }
+        .footer-col a:hover { color: white; }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 40px; display: flex; justify-content: space-between; color: #555; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-top { grid-template-columns: 1fr; }
+            .hero-intro { justify-self: start; margin-top: 20px; }
+            .projects-grid, .process, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
+            .project-item.offset { margin-top: 0; }
+            .container { padding: 0 25px; }
+            header { padding: 30px 25px; }
+            :root { --section-spacing: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="logo-en">Ajay Shirke & Associates</span>
+            <span class="logo-mr"></span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Works</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Reviews</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-top">
+                <h1>Your Vision<br>Built with Integrity</h1>
+                <p class="hero-intro">
+                    Ajay Shirke & Associates is a Pune-based architectural practice delivering thoughtful, functional, and timeless design solutions with decades of experience.
+                </p>
+            </div>
+            <div class="hero-image-box">
+                <!-- ID: modern concrete residence interior/exterior -->
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000" alt="Architecture Hero">
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="intro-centered">
+            <p>At Ajay Shirke & Associates, we believe architecture is a balance of form, function, and purpose. Our practice focuses on delivering practical yet inspiring spaces that stand the test of time.</p>
+        </section>
+
+        <!-- Projects Grid -->
+        <section class="projects-grid">
+            <div class="project-item">
+                <div class="img-wrapper" style="aspect-ratio: 4/5;">
+                    <!-- ID: Modern Villa exterior -->
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200" alt="Modern Villa">
+                </div>
+                <div class="project-info">
+                    <span>(01) The Pavilion Residence</span>
+                    <span>2023</span>
+                </div>
+            </div>
+            <div class="project-item offset">
+                <div class="img-wrapper" style="aspect-ratio: 1/1; background: #fbfbfb; padding: 15%;">
+                    <!-- ID: Architectural blueprint / blueprint photo -->
+                    <img src="https://images.unsplash.com/photo-1503387762-592dea58ef23?auto=format&fit=crop&q=80&w=1000" alt="Plans" style="opacity: 0.5; filter: grayscale(1);">
+                </div>
+                <div class="project-info">
+                    <span>(02) Masterplan Studies</span>
+                    <span>Ongoing</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Full Width -->
+        <section class="full-width-project">
+            <div class="img-wrapper">
+                <!-- ID: Corporate Office Building -->
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=2000" alt="Corporate Landmark">
+            </div>
+            <div class="project-info" style="margin-top: 15px;">
+                <span>(03) Ashoka Heights Commercial</span>
+                <span>2021</span>
+            </div>
+        </section>
+
+        <!-- Small Grid -->
+        <section class="projects-grid" style="gap: 40px;">
+            <div class="project-item">
+                <div class="img-wrapper" style="aspect-ratio: 3/4;">
+                    <!-- ID: High-end Interior -->
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=1200" alt="Interior Design">
+                </div>
+                <div class="project-info">
+                    <span>(04) Minimalist Studio Interior</span>
+                    <span>2022</span>
+                </div>
+            </div>
+            <div class="project-item">
+                <div class="img-wrapper" style="aspect-ratio: 3/4;">
+                    <!-- ID: Modern Pavilion Structure -->
+                    <img src="https://images.unsplash.com/photo-1518005020411-38b8122f5df1?auto=format&fit=crop&q=80&w=1200" alt="Pavilion Structure">
+                </div>
+                <div class="project-info">
+                    <span>(05) Concrete Form Pavilion</span>
+                    <span>2020</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process">
+            <div class="process-list">
+                <a href="#" class="process-step">
+                    <div class="step-title"><span class="step-number">01</span> Understanding client requirements</div>
+                    <i data-lucide="arrow-up-right" style="width: 16px; stroke-width: 1.5;"></i>
+                </a>
+                <a href="#" class="process-step">
+                    <div class="step-title"><span class="step-number">02</span> Concept development</div>
+                    <i data-lucide="arrow-up-right" style="width: 16px; stroke-width: 1.5;"></i>
+                </a>
+                <a href="#" class="process-step">
+                    <div class="step-title"><span class="step-number">03</span> Design & planning</div>
+                    <i data-lucide="arrow-up-right" style="width: 16px; stroke-width: 1.5;"></i>
+                </a>
+                <a href="#" class="process-step">
+                    <div class="step-title"><span class="step-number">04</span> Technical detailing</div>
+                    <i data-lucide="arrow-up-right" style="width: 16px; stroke-width: 1.5;"></i>
+                </a>
+                <a href="#" class="process-step">
+                    <div class="step-title"><span class="step-number">05</span> Execution support</div>
+                    <i data-lucide="arrow-up-right" style="width: 16px; stroke-width: 1.5;"></i>
+                </a>
+            </div>
+            <div class="process-desc">
+                <h2>From your vision to living spaces that breathe, we listen, shape, and bring every detail to life.</h2>
+                <p>We focus on clarity, efficiency, and long-term value—ensuring each project responds to its context, budget, and purpose.</p>
+            </div>
+        </section>
+
+        <!-- Reviews -->
+        <section class="reviews">
+            <div class="rating-summary">
+                <div class="rating-val">
+                    <div class="stars">
+                        <i data-lucide="star" style="fill: currentColor; width: 16px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 16px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 16px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 16px;"></i>
+                        <i data-lucide="star" style="width: 16px; stroke: #ccc;"></i>
+                    </div>
+                    4.6 <span style="font-size: 14px; color: #999;">out of 5 (30 reviews)</span>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card"><p>“Total solution with good experienced staff”</p></div>
+                <div class="review-card"><p>“Great ideas and concepts”</p></div>
+                <div class="review-card"><p>“Best meeting done, good architect”</p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-bg"></div>
+        <div class="cta-content">
+            <h2>Let’s Shape<br>Your Space Together</h2>
+            <a href="tel:02026141586" class="cta-btn">Call Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Ajay Shirke & Associates</h3>
+                    <p>Delivering thoughtful, functional, and timeless design solutions in Pune for over three decades.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Address</h4>
+                    <p>Office 210, Ashoka Pavilion,<br>Dr Baba Saheb Ambedkar Road,<br>Pune – 411001, Maharashtra</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>020 2614 1586</li>
+                        <li>Closed · Opens 10:00 AM Mon</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">ArchDaily</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Ajay Shirke & Associates</span>
+                <span>Pune, Maharashtra</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Start Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
